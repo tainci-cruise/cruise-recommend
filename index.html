@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAINCI WORLD CRUISE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f5fa;
+ color:#17304d;
+}
+header{
+ background:linear-gradient(135deg,#082344,#176a91);
+ color:white;
+ text-align:center;
+ padding:50px 20px;
+}
+header h1{font-size:28px}
+header p{line-height:1.8}
+main{
+ max-width:760px;
+ margin:25px auto;
+ padding:20px;
+}
+section{
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ box-shadow:0 8px 30px #17304d15;
+}
+label{
+ display:block;
+ font-weight:bold;
+ margin-top:20px;
+}
+select{
+ width:100%;
+ padding:14px;
+ margin-top:8px;
+ border:1px solid #ccd6e0;
+ border-radius:8px;
+ background:white;
+ font-size:16px;
+}
+button,.link{
+ display:block;
+ width:100%;
+ padding:17px;
+ margin-top:25px;
+ background:#123c65;
+ color:white;
+ border:0;
+ border-radius:10px;
+ font-size:17px;
+ text-align:center;
+ text-decoration:none;
+ cursor:pointer;
+}
+#result{
+ margin-top:25px;
+ padding:22px;
+ background:#eef6fc;
+ border-radius:12px;
+ line-height:1.8;
+}
+small{color:#536579}
+footer{
+ text-align:center;
+ padding:30px;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+<header>
+<p>TAINCI WORLD CRUISE</p>
+<h1>당신에게 어울리는 크루즈 여행</h1>
+<p>꿈꾸던 세계 여행의 시작<br>
+나만의 맞춤 크루즈를 찾아보세요.</p>
+</header>
+<main>
+<section>
+<h2>맞춤 크루즈 여행 추천</h2>
+<form id="travel">
+<label for="region">희망 여행지</label>
+<select id="region">
+<option value="auto">추천받기</option>
+<option value="med">지중해</option>
+<option value="car">카리브해</option>
+<option value="ala">알래스카</option>
+<option value="nor">북유럽</option>
+<option value="asia">아시아</option>
+<option value="oce">호주·뉴질랜드</option>
+</select>
+<label for="people">여행 인원</label>
+<select id="people">
+<option>1인 여행</option>
+<option selected>2인 부부·커플</option>
+<option>3~4인 가족</option>
+<option>5인 이상 단체</option>
+</select>
+<label for="budget">1인당 전체 여행 예산</label>
+<select id="budget">
+<option value="low">100만원 미만</option>
+<option value="mid">100~200만원</option>
+<option value="high">200~400만원</option>
+<option value="premium">400만원 이상</option>
+</select>
+<label for="days">희망 여행 기간</label>
+<select id="days">
+<option value="short">3~5일</option>
+<option value="week">6~8일</option>
+<option value="long">9~14일</option>
+<option value="extra">15일 이상</option>
+</select>
+<label for="season">희망 출발 시기</label>
+<select id="season">
+<option value="spring">봄 (3~5월)</option>
+<option value="summer">여름 (6~8월)</option>
+<option value="autumn">가을 (9~11월)</option>
+<option value="winter">겨울 (12~2월)</option>
+</select>
+<button type="submit">나에게 맞는 크루즈 찾기</button>
+</form>
+<div id="result" hidden aria-live="polite"></div>
+<a class="link" href="https://sawas.incruises.com"
+target="_blank" rel="noopener noreferrer">
+인크루즈 홈페이지 방문하기
+</a>
+<a class="link" href="https://tainci.com/incruise">
+크루즈 메인 홈페이지로 돌아가기
+</a>
+</section>
+</main>
+<footer>
+TAINCI WORLD CRUISE<br>
+맞춤 크루즈 여행 추천 V1.0
+</footer>
+<script>
+const routes={
+ med:["지중해","이탈리아·그리스·스페인","역사와 문화, 아름다운 항구 도시"],
+ car:["카리브해","바하마·멕시코 등","에메랄드빛 바다와 휴양"],
+ ala:["알래스카","빙하와 대자연","웅장한 자연과 야생동물"],
+ nor:["북유럽","노르웨이 피오르드 등","아름다운 북유럽 자연"],
+ asia:["아시아","일본·동남아시아 등","비교적 가까운 크루즈 여행"],
+ oce:["호주·뉴질랜드","시드니·뉴질랜드 등","자연과 이국적인 항구 도시"]
+};
+const get=id=>document.getElementById(id);
+get("travel").addEventListener("submit",function(e){
+ e.preventDefault();
+ let r=get("region").value;
+ const b=get("budget").value;
+ const d=get("days").value;
+ const s=get("season").value;
+ if(r==="auto"){
+  if(b==="low"||b==="mid"||d==="short") r="asia";
+  else if(s==="summer") r="ala";
+  else if(s==="winter") r="car";
+  else r="med";
+ }
+ const data=routes[r];
+ const result=get("result");
+ const notes=[];
+ if(b==="low"||b==="mid")
+ notes.push("항공료와 추가 비용을 포함한 총예산을 확인하세요.");
+ if(d==="short"&&r!=="asia")
+ notes.push("장거리 항공 이동을 고려해 여행 기간을 늘리는 것도 좋습니다.");
+ if((r==="ala"||r==="nor")&&s==="winter")
+ notes.push("겨울에는 운항 선택지가 제한될 수 있어 다른 계절도 검토하세요.");
+ if(get("people").selectedIndex>=2)
+ notes.push("가족·단체 객실과 인원별 요금을 확인하세요.");
+ if(get("people").selectedIndex===0)
+ notes.push("1인 객실 추가 요금을 확인하세요.");
+ result.hidden=false;
+ result.innerHTML="<h2>추천 여행지: "+data[0]+"</h2>";
+ const p=document.createElement("p");
+ p.textContent=data[1]+" — "+data[2];
+ result.appendChild(p);
+ const summary=document.createElement("p");
+ summary.textContent=["people","budget","days","season"]
+ .map(id=>get(id).selectedOptions[0].text).join(" · ");
+ result.appendChild(summary);
+ notes.forEach(n=>{
+  const p=document.createElement("p");
+  p.textContent=n;
+  result.appendChild(p);
+ });
+ const notice=document.createElement("small");
+ notice.textContent="조건별 참고 추천입니다. 실제 운항 일정, 가격, 객실 및 예약 가능 여부는 별도로 확인해야 합니다.";
+ result.appendChild(notice);
+ result.scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
